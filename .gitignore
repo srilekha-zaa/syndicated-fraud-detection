@@ -1,0 +1,17 @@
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Virtual environment
+venv/
+.venv/
+
+# Environment variables
+.env
+
+# Raw datasets
+data/raw/*
+!data/raw/.gitkeep
+
+# IDE settings
+.vscode/
