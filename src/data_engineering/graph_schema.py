@@ -1,11 +1,12 @@
 
+
 # Graph schema for PaySim fraud detection project
 
 # Node labels
 CUSTOMER = "Customer"
 MERCHANT = "Merchant"
 
-# Unique identifier for account nodes
+# Unique node identifier
 NODE_ID_PROPERTY = "account_id"
 
 # Relationship definition
@@ -20,13 +21,41 @@ TRANSACTION_PROPERTIES = [
     "is_fraud"
 ]
 
+# Source dataset columns
+SENDER_COLUMN = "nameOrig"
+RECEIVER_COLUMN = "nameDest"
+
+# Transaction ID generation strategy
+TRANSACTION_ID_PREFIX = "TXN_"
+
+
+def get_node_label(account_id):
+    """Determine whether an account is a customer or merchant."""
+
+    account_id = str(account_id)
+
+    if account_id.startswith("C"):
+        return CUSTOMER
+
+    if account_id.startswith("M"):
+        return MERCHANT
+
+    raise ValueError(f"Unknown account type: {account_id}")
+
+
+def generate_transaction_id(row_index):
+    """Generate a unique ID using the original dataset row index."""
+
+    return f"{TRANSACTION_ID_PREFIX}{row_index}"
+
 
 def display_graph_schema():
+
     print("========== GRAPH SCHEMA ==========")
 
     print("\nNODE TYPES:")
-    print(f"1. {CUSTOMER}")
-    print(f"2. {MERCHANT}")
+    print(f"- {CUSTOMER}")
+    print(f"- {MERCHANT}")
 
     print("\nNODE IDENTIFIER:")
     print(NODE_ID_PROPERTY)
@@ -35,6 +64,7 @@ def display_graph_schema():
     print(RELATIONSHIP_TYPE)
 
     print("\nTRANSACTION PROPERTIES:")
+
     for prop in TRANSACTION_PROPERTIES:
         print(f"- {prop}")
 
